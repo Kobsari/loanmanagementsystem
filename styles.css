@@ -1,0 +1,759 @@
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+Khmer:wght@400;600;700&display=swap');
+
+:root {
+  --primary:#007bff; --primary-dark:#0056b3; --danger:#dc3545; --success:#28a745; 
+  --info:#17a2b8; --muted:#6c757d; --thead:#004085; 
+  
+  /* Light Mode Colors (default) */
+  --text-color: #333;
+  --bg:#f1f3f5; 
+  --card:#fff; 
+  --border:#dee2e6; 
+  --shadow:0 2px 6px rgba(0, 0, 0, 0.1);
+  --input-bg: #fff;
+  --input-border: #aaa;
+  --row-hover-bg: #f0f8ff;
+}
+
+body.dark-mode {
+  /* Dark Mode Colors */
+  --text-color: #e0e0e0;
+  --text-color-muted: #bbb;
+  --text-color-subtle: #888;
+  --bg: #121212;
+  --card: #1e1e1e;
+  --border: #444;
+  --shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
+  --input-bg: #2a2a2a;
+  --input-border: #555;
+  --row-hover-bg: #2c3e50;
+  --thead: #1a2548;
+}
+
+* { box-sizing: border-box; }
+body { 
+  font-family: 'Noto Sans Khmer', Arial, sans-serif; 
+  margin: 0; 
+  padding: 8px; /* Adjusted for mobile */
+  background: var(--bg);
+  color: var(--text-color);
+  min-height: 100vh;
+  font-size: 14px; /* Base font size for mobile */
+  transition: background-color 0.3s, color 0.3s;
+}
+.main-container {
+  max-width: 1500px;
+  margin: 0 auto;
+  background: var(--card);
+  border-radius: 12px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+  overflow: hidden;
+  border: 1px solid var(--border);
+}
+h2, h3, h4 { margin: 6px 0 12px; text-align: center; display: flex; align-items: center; justify-content: center; gap: 10px; font-size: 1.2em; }
+h2 { padding: 0 10px; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; border: none; border-radius: 5px; padding: 10px 16px; font-weight: 600; color: #fff; background: var(--primary); cursor: pointer; transition: .2s; }
+.btn:hover { background: var(--primary-dark); }
+.btn:disabled { background-color: #ced4da; cursor: not-allowed; }
+.btn-danger { background: var(--danger); } .btn-success { background: var(--success); } .btn-info { background: var(--info); } .btn-muted { background: var(--muted); } .btn-manager { background: var(--manager); } .btn-officer { background: var(--officer); } .btn-viewer { background: var(--viewer); }
+.btn-sm { padding: 4px 8px; font-size: 12px; gap: 5px; }
+.card { background: var(--card); border: 1px solid var(--border); border-radius: 8px; box-shadow: var(--shadow); padding: 12px; } /* Adjusted padding */
+.grid { display: grid; gap: 12px; }
+.grid.autofit { grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); }
+label { font-weight: 600; font-size: 13px; margin-bottom: 4px; display: flex; align-items: center; gap: 6px; }
+label .fas { color: var(--primary); }
+input, select, textarea { width: 100%; padding: 8px 10px; border: 1px solid var(--input-border); border-radius: 4px; font-size: 14px; background-color: var(--input-bg); color: var(--text-color); }
+input:read-only, select:disabled, textarea:read-only { background-color: #eee; cursor: not-allowed; }
+body.dark-mode input:read-only, 
+body.dark-mode select:disabled, 
+body.dark-mode textarea:read-only {
+    background-color: #252525;
+    color: #888;
+}
+.form-data-display {
+    background-color: #eee; padding: 7px 10px; border: 1px solid #aaa; border-radius: 4px; 
+    font-size: 14px; min-height: 35px; display: flex; align-items: center;
+}
+.input-group { display: flex; }
+.input-group input { border-radius: 4px 0 0 4px; }
+.input-group select { border-left: 0; border-radius: 0 4px 4px 0; max-width: 80px; }
+input[type=number] { inputmode: decimal; }
+.table-container { overflow-x: auto; margin-bottom: 20px; border: 1px solid var(--border); border-radius: 8px; box-shadow: var(--shadow); }
+table { width: 100%; border-collapse: collapse; margin: 0 auto; background: var(--card); font-size: 13px; }
+th, td { border: 1px solid var(--border); padding: 6px 8px; text-align: left; /* Removed min-width for flexibility */ white-space: nowrap; vertical-align: middle;}
+td.customer-name-cell { display: flex; align-items: center; gap: 8px; }
+th { position: sticky; top: 0; background: var(--thead); color: #fff; font-weight: 700; z-index: 10; }
+th .fas { margin-right: 8px; opacity: 0.8; }
+th[data-sortable] { cursor: pointer; user-select: none; }
+th[data-sortable]::after { content: ' '; display: inline-block; width: 16px; height: 16px; vertical-align: middle; margin-left: 4px; }
+th[data-sort-dir="asc"]::after { content: '▲'; }
+th[data-sort-dir="desc"]::after { content: '▼'; }
+tr.clickable-row:hover { background-color: var(--row-hover-bg); cursor: pointer; }
+tr.selected-row { background-color: #d6eaff !important; font-weight: bold; }
+td.right { text-align: right; }
+td.center { text-align: center; }
+.actions { min-width: auto; } /* Adjusted */
+.actions .btn { padding: 4px 8px; font-size: 12px; margin-right: 6px; }
+.summary-row td { font-weight: 700; background: #f8f9fa; border-top: 2px solid var(--thead); }
+.secondary-amount { color: #666; font-size: 0.9em; }
+.right div { line-height: 1.3; }
+tfoot tr.summary-row td { font-weight: 700; background: #f8f9fa; border-top: 2px solid var(--thead); }
+.actions button { padding: 4px 8px; margin: 2px; }
+.app-header { display:flex; justify-content:space-between; align-items:center; padding: 8px 12px; background-color: var(--thead); color: white; flex-wrap: wrap; gap: 10px; }
+#userInfo { font-weight: bold; display: flex; align-items: center; gap: 12px;}
+.paid { background-color: #d4edda; color: #155724; }
+.partial { background-color: #d1ecf1; color: #0c5460; }
+.overdue { background-color: #fff3cd; color: #856404; }
+.unpaid { background-color: #f8d7da; color: #721c24; }
+.pending { background-color: #fff3cd; color: #856404; font-weight: bold; }
+.rejected { background-color: #f8d7da; color: #721c24; text-decoration: line-through; }
+.completed { background-color: #e2e3e5; color: #383d41; }
+.refinanced { background-color: #d1ecf1; color: #0c5460; }
+.archived { background-color: #f5f5f5; color: #555; font-style: italic; }
+.active { background-color: #cce5ff; color: #004085; }
+
+.search-wrap { max-width: 100%; margin: 0 auto 16px; position: relative; } /* Full width on mobile */
+.search-wrap input { padding-left: 12px; padding-right: 34px; }
+.search-icon { position: absolute; right: 10px; top: 50%; transform: translateY(-50%); opacity: .6; }
+#clearSearchBtn { position: absolute; right: 32px; top: 50%; transform: translateY(-50%); background: #999; color: white; border: none; border-radius: 50%; width: 18px; height: 18px; cursor: pointer; padding: 0; font-size: 14px; line-height: 16px; font-weight: bold; opacity: 0.7; transition: opacity .2s; }
+#clearSearchBtn:hover { opacity: 1; }
+@media print { body, .main-container { all: unset; } body * { visibility: hidden; } #receiptPrint, #receiptPrint * { visibility: visible; } #receiptPrint { position: absolute; left: 0; top: 0; width: 100%; } }
+.modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: 1000; justify-content: center; align-items: center; overflow-y: auto; padding: 8px 0;}
+.modal-content { background: var(--card); padding: 16px; border-radius: 8px; width: 95%; max-width: 500px; box-shadow: 0 5px 15px rgba(0,0,0,0.3); margin: auto; }
+.modal-content.modal-lg { max-width: 95%; }
+.modal h4 { margin-top: 0; border-bottom: 1px solid var(--border); padding-bottom: 10px; }
+.modal-actions { margin-top: 20px; text-align: right; display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; }
+.dashboard-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin-bottom: 20px; }
+.dashboard-card { background: var(--card); border-radius: 8px; padding: 12px; box-shadow: var(--shadow); }
+.dashboard-card h3 { margin-top: 0; font-size: 14px; }
+.dashboard-card .value { font-size: 20px; font-weight: bold; margin: 8px 0; text-align: center; }
+.dashboard-card .subtext { font-size: 11px; }
+.dashboard-metric-small { background-color: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 8px 12px; text-align: center; box-shadow: var(--shadow); }
+.dashboard-metric-small h4 { margin: 0 0 4px 0; font-size: 12px; font-weight: 600; }
+.dashboard-metric-small .value { font-size: 18px; font-weight: 700; color: var(--primary); }
+.role-badge { display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; border-radius: 12px; font-size: 12px; font-weight: bold; color: white; }
+.role-admin { background: var(--danger); } .role-manager { background: var(--manager); } .role-officer { background: var(--officer); } .role-viewer { background: var(--viewer); }
+.refinance-section, .extra-details-section, .attachments-section { border: 1px dashed #aaa; border-radius: 8px; padding: 12px; margin-top: 12px; background: #f9f9f9; }
+
+/* === TABS === */
+.tabs {
+  display: flex;
+  flex-wrap: nowrap; /* Prevent wrapping */
+  padding: 5px;
+  background-color: #e9ecef; 
+  border-radius: 8px 8px 0 0;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 20px;
+  overflow-x: auto; /* Allow horizontal scrolling for tabs */
+  -webkit-overflow-scrolling: touch; /* Smooth scrolling on iOS */
+}
+body.dark-mode .tabs {
+    background-color: #2c3e50;
+}
+.tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  cursor: pointer;
+  background: transparent;
+  border: 1px solid transparent;
+  border-bottom: none;
+  border-radius: 6px 6px 0 0;
+  margin-right: 6px;
+  color: var(--text-color); 
+  font-weight: 500;
+  transition: all 0.2s ease-in-out;
+  white-space: nowrap; /* Keep tab text on one line */
+  font-size: 13px;
+}
+.tab:hover {
+  background-color: #dee2e6;
+}
+body.dark-mode .tab:hover {
+    background-color: #34495e;
+}
+.tab.active {
+  background-color: var(--card);
+  color: var(--primary);
+  font-weight: 600;
+  border-color: var(--border);
+}
+.sub-tabs { display: flex; flex-wrap: wrap; margin-bottom: 16px; border-bottom: 1px solid var(--border); }
+.sub-tab { display: flex; align-items: center; gap: 8px; padding: 8px 16px; cursor: pointer; border-bottom: 3px solid transparent; color: #555; font-weight: 600;}
+body.dark-mode .sub-tab { color: #aaa; }
+.sub-tab:hover { background: #f0f0f0; }
+body.dark-mode .sub-tab:hover { background: #252525; }
+.sub-tab.active { border-bottom-color: var(--primary); color: var(--primary); }
+
+.tab-content, .sub-tab-content { display: none; }
+.tab-content.active, .sub-tab-content.active { display: block; }
+.sub-tab-content {padding-top: 16px;}
+
+
+/* === MISC & UTILITY === */
+.form-check { display: flex; align-items: center; gap: 8px; }
+.form-check input[type="checkbox"] { width: auto; }
+.audit-log { font-size: 12px; color: #666; margin-top: 10px; border-top: 1px solid #eee; padding-top: 8px; }
+.attachment-item { display: flex; justify-content: space-between; align-items: center; padding: 4px; border-bottom: 1px solid #eee; font-size: 13px; }
+.attachment-item:last-child { border-bottom: none; }
+.analysis-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
+.chart-container { position: relative; height: 250px; width: 100%; }
+.avatar { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; border: 2px solid var(--border); box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
+.header-avatar { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; border: 2px solid rgba(255,255,255,0.5); box-shadow: 0 2px 4px rgba(0,0,0,0.2); }
+.profile-avatar {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid #fff;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+    margin: 0 auto 10px auto;
+    display: block;
+}
+.summary-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1px; background-color: var(--border); border: 1px solid var(--border); border-radius: 6px; overflow: hidden; }
+.summary-grid > div { background-color: var(--card); padding: 10px; display: flex; align-items: center; }
+.summary-grid > div.right { justify-content: flex-end; font-weight: bold; font-size: 1.1em; background-color: #f8f9fa; }
+body.dark-mode .summary-grid > div.right { background-color: #2a2a2a; }
+.summary-grid > div > i { margin-right: 8px; color: var(--primary); opacity: 0.8; }
+#toastContainer { position: fixed; top: 10px; right: 10px; z-index: 9999; display: flex; flex-direction: column; gap: 10px; width: calc(100% - 20px); max-width: 320px; }
+.toast { padding: 12px 18px; border-radius: 6px; color: #fff; font-size: 14px; box-shadow: 0 4px 12px rgba(0,0,0,0.2); display: flex; align-items: center; gap: 10px; opacity: 0; transform: translateX(100%); animation: toast-in 0.5s forwards; }
+.toast.success { background-color: var(--success); } .toast.error { background-color: var(--danger); } .toast.info { background-color: var(--info); }
+@keyframes toast-in { to { opacity: 1; transform: translateX(0); } }
+@keyframes toast-out { from { opacity: 1; transform: translateX(0); } to { opacity: 0; transform: translateX(100%); } }
+.password-strength { height: 5px; width: 100%; background: #eee; border-radius: 5px; margin-top: 4px; display: flex; }
+.password-strength-bar { height: 100%; border-radius: 5px; transition: width .3s, background .3s; }
+.password-strength-text { font-size: 11px; margin-top: 2px; }
+.pagination-controls { display: flex; justify-content: center; align-items: center; gap: 8px; margin-top: 16px; }
+.pagination-controls button { padding: 5px 10px; }
+.pagination-controls .page-info { font-size: 14px; }
+.table-filters { max-width: 100%; margin: 0 auto 16px; display: grid; grid-template-columns: 1fr; gap: 12px; align-items: end; }
+.backup-reminder { background-color: #fff3cd; color: #856404; padding: 10px; border-radius: 5px; border: 1px solid #ffeeba; display: flex; align-items: center; gap: 10px; }
+.date-adjusted-icon { color: var(--officer); margin-left: 5px; }
+#parReportCard .par-item { display: flex; justify-content: space-between; padding: 4px 0; border-bottom: 1px solid var(--border); }
+#parReportCard .par-item:last-child { border-bottom: none; }
+#parReportCard .par-label { font-weight: bold; }
+#pinLockOverlay { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.8); z-index: 9998; justify-content: center; align-items: center; }
+#pinLockBox { background: var(--card); color: var(--text-color); padding: 25px; border-radius: 10px; text-align: center; max-width: 300px; }
+#pinInput { font-size: 24px; letter-spacing: 10px; text-align: center; max-width: 150px; margin: 15px auto; }
+.notification-item { padding: 10px; border-bottom: 1px solid #eee; cursor: pointer; font-size: 13px; line-height: 1.5; display: flex; gap: 10px; align-items: center;}
+.notification-item:hover { background-color: #f8f9fa; }
+.notification-item.read { color: #6c757d; font-weight: normal; }
+.notification-item.unread { font-weight: bold; }
+.progress-bar { width: 100%; background-color: #e9ecef; border-radius: 4px; overflow: hidden; height: 18px; }
+.progress-bar-fill { height: 100%; width: 0%; background-color: var(--success); transition: width 0.4s ease; text-align: center; color: white; font-size: 12px; line-height: 18px; }
+
+/* === CUSTOMERS TAB SPECIFIC STYLES === */
+#customersTab .card { border: 1px solid #e0e0e0; box-shadow: 0 1px 3px rgba(0,0,0,0.05); transition: box-shadow 0.3s ease; }
+#customersTab .card:hover { box-shadow: 0 4px 12px rgba(0,0,0,0.08); }
+#customerFormCard { background-color: #ffffff; }
+#customerFormCard h4 { border-bottom: 1px solid #eee; padding-bottom: 12px; margin-bottom: 16px; }
+#customersListTable { border: 1px solid #e0e0e0; border-radius: 8px; overflow: hidden; }
+#customersListTable th { background-color: #004085; color: white; font-weight: 600; padding: 10px 12px; }
+#customersListTable td { padding: 10px 12px; border-bottom: 1px solid #f0f0f0; border-left: none; border-right: none; }
+#customersListTable tr:last-child td { border-bottom: none; }
+#customersListTable tr:nth-child(even) { background-color: #f9f9f9; }
+#customersListTable tr:hover { background-color: #eef5ff; }
+#customersListTable td .actions { min-width: auto; }
+
+/* === ABOUT TAB SPECIFIC STYLES === */
+.about-container { max-width: 100%; margin: 20px auto; padding: 10px; }
+.about-title { text-align: center; font-size: 22px; margin-bottom: 30px; }
+.features-grid { display: grid; grid-template-columns: 1fr; gap: 20px; }
+.feature-card { background-color: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 20px; box-shadow: 0 4px 8px rgba(0,0,0,0.05); }
+.feature-card h4 { text-align: left; justify-content: flex-start; font-size: 16px; margin-top: 0; margin-bottom: 15px; color: #1A2548; }
+body.dark-mode .feature-card h4 { color: var(--text-color-muted); }
+.feature-card h4 .fas { font-size: 18px; margin-right: 12px; }
+.feature-card h4 .fas.blue { color: #007bff; }
+.feature-card h4 .fas.red { color: #dc3545; }
+.feature-card h4 .fas.green { color: #28a745; }
+.feature-card p { font-size: 13px; line-height: 1.7; color: #555; margin-bottom: 0; }
+body.dark-mode .feature-card p { color: var(--text-color); }
+
+/* === CLIENT ACCOUNT TAB STYLES (NEW) === */
+.client-summary-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; }
+.metric { background-color: #f8f9fa; border: 1px solid var(--border); border-radius: 8px; padding: 16px; text-align: center; }
+body.dark-mode .metric { background-color: #2a2a2a; }
+.metric-title { font-size: 13px; font-weight: 600; color: #495057; margin-bottom: 8px; display: flex; align-items: center; justify-content: center; gap: 8px; }
+body.dark-mode .metric-title { color: #aaa; }
+.metric-value { font-size: 22px; font-weight: 700; }
+.metric-value.debt { color: var(--danger); }
+.metric-value.saving { color: var(--success); }
+
+
+/* =============================================== */
+/* =========== MOBILE RESPONSIVE STYLES ========== */
+/* =============================================== */
+
+@media screen and (max-width: 768px) {
+    body {
+        padding: 0;
+    }
+    .main-container {
+        border-radius: 0;
+        border-left: none;
+        border-right: none;
+    }
+
+    .grid.autofit {
+        grid-template-columns: 1fr; /* Stack grid items */
+    }
+
+    #appSection, #loginSection {
+        padding: 8px;
+    }
+    
+    .dashboard-cards {
+        grid-template-columns: 1fr 1fr; /* Two cards per row */
+    }
+    
+    .analysis-grid, .features-grid, .client-summary-grid {
+        grid-template-columns: 1fr; /* Stack cards vertically */
+    }
+
+    /* Responsive Table Styling */
+    .table-container {
+        border: none;
+        box-shadow: none;
+    }
+
+    table, thead, tbody, th, td, tr { 
+        display: block; 
+    }
+    
+    table thead tr { 
+        position: absolute;
+        top: -9999px;
+        left: -9999px;
+    }
+
+    table tr {
+        margin-bottom: 15px;
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        box-shadow: var(--shadow);
+    }
+    
+    table td { 
+        border: none;
+        border-bottom: 1px solid var(--border); 
+        position: relative;
+        padding-left: 50%; 
+        white-space: normal;
+        text-align: right; /* Align content to the right */
+        display: flex;
+        justify-content: space-between; /* Space between label and value */
+        align-items: center;
+        min-height: 38px;
+    }
+    
+    table td:before { 
+        position: absolute;
+        top: 50%;
+        left: 6px;
+        transform: translateY(-50%);
+        width: 45%; 
+        padding-right: 10px; 
+        white-space: nowrap;
+        text-align: left;
+        font-weight: bold;
+    }
+
+    /* Set data-label for each column header */
+    #loansTable td:nth-of-type(1):before { content: ""; } /* Checkbox */
+    #loansTable td:nth-of-type(2):before { content: "ល.រ"; }
+    #loansTable td:nth-of-type(3):before { content: "លេខកម្ចី"; }
+    #loansTable td:nth-of-type(4):before { content: "ឈ្មោះ"; }
+    #loansTable td:nth-of-type(5):before { content: "ភេទ"; }
+    #loansTable td:nth-of-type(6):before { content: "មន្ត្រីឥណទាន"; }
+    #loansTable td:nth-of-type(7):before { content: "ភូមិ"; }
+    #loansTable td:nth-of-type(8):before { content: "ឃុំ"; }
+    #loansTable td:nth-of-type(9):before { content: "ស្រុក"; }
+    #loansTable td:nth-of-type(10):before { content: "ខេត្ត"; }
+    #loansTable td:nth-of-type(11):before { content: "លេខទូរសព្ទ"; }
+    #loansTable td:nth-of-type(12):before { content: "ប្រាក់កម្ចី"; }
+    #loansTable td:nth-of-type(13):before { content: "អត្រាការប្រាក់"; }
+    #loansTable td:nth-of-type(14):before { content: "សេវារដ្ឋបាល"; }
+    #loansTable td:nth-of-type(15):before { content: "សេវាធានារ៉ាប់រង"; }
+    #loansTable td:nth-of-type(16):before { content: "រយៈពេល"; }
+    #loansTable td:nth-of-type(17):before { content: "ស្ថានភាព"; }
+    #loansTable td:nth-of-type(18):before { content: "សកម្មភាព"; }
+    
+    #scheduleTable td:nth-of-type(1):before { content: "ល.រ"; }
+    #scheduleTable td:nth-of-type(2):before { content: "ថ្ងៃបង់"; }
+    #scheduleTable td:nth-of-type(3):before { content: "ប្រាក់ដើម"; }
+    #scheduleTable td:nth-of-type(4):before { content: "ការប្រាក់"; }
+    #scheduleTable td:nth-of-type(5):before { content: "ការប្រាក់យឺត"; }
+    #scheduleTable td:nth-of-type(6):before { content: "ពិន័យ"; }
+    #scheduleTable td:nth-of-type(7):before { content: "ថ្លៃសេវា"; }
+    #scheduleTable td:nth-of-type(8):before { content: "សេវារដ្ឋបាល"; }
+    #scheduleTable td:nth-of-type(9):before { content: "សេវាធានារ៉ាប់រង"; }
+    #scheduleTable td:nth-of-type(10):before { content: "សរុបត្រូវបង់"; }
+    #scheduleTable td:nth-of-type(11):before { content: "បានបង់"; }
+    #scheduleTable td:nth-of-type(12):before { content: "នៅសល់"; }
+    #scheduleTable td:nth-of-type(13):before { content: "ស្ថានភាព"; }
+    #scheduleTable td:nth-of-type(14):before { content: "សកម្មភាព"; }
+
+    /* Generalize for other tables */
+    #customersListTable td:nth-of-type(1):before { content: "#"; }
+    #customersListTable td:nth-of-type(2):before { content: "ឈ្មោះអតិថិជន"; }
+    #customersListTable td:nth-of-type(3):before { content: "ភេទ"; }
+    #customersListTable td:nth-of-type(4):before { content: "លេខទូរសព្ទ"; }
+    #customersListTable td:nth-of-type(5):before { content: "ខេត្ត"; }
+    #customersListTable td:nth-of-type(6):before { content: "ស្ថានភាព"; }
+    #customersListTable td:nth-of-type(7):before { content: "សកម្មភាព"; }
+
+    #usersTable td:nth-of-type(1):before { content: "Avatar"; }
+    #usersTable td:nth-of-type(2):before { content: "#"; }
+    #usersTable td:nth-of-type(3):before { content: "ឈ្មោះអ្នកប្រើ"; }
+    #usersTable td:nth-of-type(4):before { content: "ឈ្មោះពេញ"; }
+    #usersTable td:nth-of-type(5):before { content: "តួនាទី"; }
+    #usersTable td:nth-of-type(6):before { content: "ស្ថានភាព"; }
+    #usersTable td:nth-of-type(7):before { content: "សកម្មភាព"; }
+    
+    /* START: ADDED RESPONSIVE FIX FOR ALL OTHER TABLES */
+    #lateLoansTable td:nth-of-type(1):before { content: "ល.រ"; }
+    #lateLoansTable td:nth-of-type(2):before { content: "លេខកម្ចី"; }
+    #lateLoansTable td:nth-of-type(3):before { content: "ឈ្មោះអតិថិជន"; }
+    #lateLoansTable td:nth-of-type(4):before { content: "ចំនួនដងយឺត"; }
+    #lateLoansTable td:nth-of-type(5):before { content: "ការប្រាក់យឺត"; }
+    #lateLoansTable td:nth-of-type(6):before { content: "កាលបរិច្ឆេទកម្ចី"; }
+
+    #endingLoansTable td:nth-of-type(1):before { content: "ល.រ"; }
+    #endingLoansTable td:nth-of-type(2):before { content: "លេខកម្ចី"; }
+    #endingLoansTable td:nth-of-type(3):before { content: "ឈ្មោះអតិថិជន"; }
+    #endingLoansTable td:nth-of-type(4):before { content: "ប្រាក់ដើមនៅសល់"; }
+    #endingLoansTable td:nth-of-type(5):before { content: "កាលបរិច្ឆេទបញ្ចប់"; }
+    #endingLoansTable td:nth-of-type(6):before { content: "ថ្ងៃនៅសល់"; }
+
+    #clientAccountLoansTable td:nth-of-type(1):before { content: "លេខកម្ចី"; }
+    #clientAccountLoansTable td:nth-of-type(2):before { content: "ចំនួនទឹកប្រាក់"; }
+    #clientAccountLoansTable td:nth-of-type(3):before { content: "កាលបរិច្ឆេទខ្ចី"; }
+    #clientAccountLoansTable td:nth-of-type(4):before { content: "ថ្ងៃបញ្ចប់"; }
+    #clientAccountLoansTable td:nth-of-type(5):before { content: "សមតុល្យនៅសល់"; }
+    #clientAccountLoansTable td:nth-of-type(6):before { content: "ស្ថានភាព"; }
+
+    #clientAccountSavingsTable td:nth-of-type(1):before { content: "លេខគណនី"; }
+    #clientAccountSavingsTable td:nth-of-type(2):before { content: "ប្រភេទ"; }
+    #clientAccountSavingsTable td:nth-of-type(3):before { content: "អត្រាការប្រាក់ (%)"; }
+    #clientAccountSavingsTable td:nth-of-type(4):before { content: "សមតុល្យ"; }
+    #clientAccountSavingsTable td:nth-of-type(5):before { content: "ស្ថានភាព"; }
+
+    #collectionsTable td:nth-of-type(1):before { content: "លេខកម្ចី"; }
+    #collectionsTable td:nth-of-type(2):before { content: "ឈ្មោះអតិថិជន"; }
+    #collectionsTable td:nth-of-type(3):before { content: "លេខទូរសព្ទ"; }
+    #collectionsTable td:nth-of-type(4):before { content: "ការបង់លើកទី"; }
+    #collectionsTable td:nth-of-type(5):before { content: "ចំនួនត្រូវបង់"; }
+    #collectionsTable td:nth-of-type(6):before { content: "មន្ត្រីឥណទាន"; }
+    #collectionsTable td:nth-of-type(7):before { content: "សកម្មភាព"; }
+
+    #customerReportTable td:nth-of-type(1):before { content: "#"; }
+    #customerReportTable td:nth-of-type(2):before { content: "លេខកម្ចី"; }
+    #customerReportTable td:nth-of-type(3):before { content: "ឈ្មោះអតិថិជន"; }
+    #customerReportTable td:nth-of-type(4):before { content: "ភេទ"; }
+    #customerReportTable td:nth-of-type(5):before { content: "លេខទូរសព្ទ"; }
+    #customerReportTable td:nth-of-type(6):before { content: "មន្ត្រីឥណទាន"; }
+    #customerReportTable td:nth-of-type(7):before { content: "ខេត្ត"; }
+    #customerReportTable td:nth-of-type(8):before { content: "ស្រុក"; }
+    #customerReportTable td:nth-of-type(9):before { content: "ប្រាក់កម្ចី"; }
+    #customerReportTable td:nth-of-type(10):before { content: "កាលបរិច្ឆេទកម្ចី"; }
+    #customerReportTable td:nth-of-type(11):before { content: "ស្ថានភាព"; }
+
+    #financialReportTable td:nth-of-type(1):before { content: "#"; }
+    #financialReportTable td:nth-of-type(2):before { content: "កាលបរិច្ឆេទ"; }
+    #financialReportTable td:nth-of-type(3):before { content: "លេខកម្ចី"; }
+    #financialReportTable td:nth-of-type(4):before { content: "អតិថិជន"; }
+    #financialReportTable td:nth-of-type(5):before { content: "ប្រាក់ដើម"; }
+    #financialReportTable td:nth-of-type(6):before { content: "ការប្រាក់"; }
+    #financialReportTable td:nth-of-type(7):before { content: "ការប្រាក់យឺត"; }
+    #financialReportTable td:nth-of-type(8):before { content: "ពិន័យ"; }
+    #financialReportTable td:nth-of-type(9):before { content: "សេវា"; }
+    #financialReportTable td:nth-of-type(10):before { content: "សរុបបានបង់"; }
+    #financialReportTable td:nth-of-type(11):before { content: "មន្ត្រីឥណទាន"; }
+
+    #annualReportTable td:nth-of-type(1):before { content: "ខែ"; }
+    #annualReportTable td:nth-of-type(2):before { content: "ចំនួនកម្ចី"; }
+    #annualReportTable td:nth-of-type(3):before { content: "ប្រាក់ដើមសរុប"; }
+    #annualReportTable td:nth-of-type(4):before { content: "ការប្រាក់"; }
+    #annualReportTable td:nth-of-type(5):before { content: "ការប្រាក់យឺត"; }
+    #annualReportTable td:nth-of-type(6):before { content: "សេវា"; }
+    #annualReportTable td:nth-of-type(7):before { content: "ចំណូលសរុប"; }
+
+    #savingsAccountsTable td:nth-of-type(1):before { content: "ID"; }
+    #savingsAccountsTable td:nth-of-type(2):before { content: "ឈ្មោះ"; }
+    #savingsAccountsTable td:nth-of-type(3):before { content: "ប្រភេទ"; }
+    #savingsAccountsTable td:nth-of-type(4):before { content: "អត្រាការប្រាក់ (%)"; }
+    #savingsAccountsTable td:nth-of-type(5):before { content: "សមតុល្យ"; }
+    #savingsAccountsTable td:nth-of-type(6):before { content: "ស្ថានភាព"; }
+    #savingsAccountsTable td:nth-of-type(7):before { content: "សកម្មភាព"; }
+
+    #savingsTransactionsTable td:nth-of-type(1):before { content: "កាលបរិច្ឆេទ"; }
+    #savingsTransactionsTable td:nth-of-type(2):before { content: "ប្រភេទ"; }
+    #savingsTransactionsTable td:nth-of-type(3):before { content: "ចំនួនទឹកប្រាក់"; }
+    #savingsTransactionsTable td:nth-of-type(4):before { content: "ដោយ"; }
+
+    #profileLoansTable td:nth-of-type(1):before { content: "ID"; }
+    #profileLoansTable td:nth-of-type(2):before { content: "ចំនួន"; }
+    #profileLoansTable td:nth-of-type(3):before { content: "កាលបរិច្ឆេទ"; }
+    #profileLoansTable td:nth-of-type(4):before { content: "នៅសល់"; }
+    #profileLoansTable td:nth-of-type(5):before { content: "ស្ថានភាព"; }
+    
+    #profileSavingsTable td:nth-of-type(1):before { content: "ID"; }
+    #profileSavingsTable td:nth-of-type(2):before { content: "ប្រភេទ"; }
+    #profileSavingsTable td:nth-of-type(3):before { content: "អត្រា (%)"; }
+    #profileSavingsTable td:nth-of-type(4):before { content: "សមតុល្យ"; }
+    #profileSavingsTable td:nth-of-type(5):before { content: "ស្ថានភាព"; }
+
+    #holidaysTable td:nth-of-type(1):before { content: "កាលបរិច្ឆេទ"; }
+    #holidaysTable td:nth-of-type(2):before { content: "ឈ្មោះ"; }
+    #holidaysTable td:nth-of-type(3):before { content: "សកម្មភាព"; }
+
+    #loanProductsTable td:nth-of-type(1):before { content: "ឈ្មោះ"; }
+    #loanProductsTable td:nth-of-type(2):before { content: "អត្រាការប្រាក់"; }
+    #loanProductsTable td:nth-of-type(3):before { content: "រយៈពេល"; }
+    #loanProductsTable td:nth-of-type(4):before { content: "វិធីបង់"; }
+    #loanProductsTable td:nth-of-type(5):before { content: "សកម្មភាព"; }
+
+    #expensesTable td:nth-of-type(1):before { content: "កាលបរិច្ឆេទ"; }
+    #expensesTable td:nth-of-type(2):before { content: "ប្រភេទ"; }
+    #expensesTable td:nth-of-type(3):before { content: "ការពិពណ៌នា"; }
+    #expensesTable td:nth-of-type(4):before { content: "ចំនួនទឹកប្រាក់"; }
+    #expensesTable td:nth-of-type(5):before { content: "អ្នកប្រើប្រាស់"; }
+    #expensesTable td:nth-of-type(6):before { content: "សកម្មភាព"; }
+
+    #partialPaymentsTable td:nth-of-type(1):before { content: "កាលបរិច្ឆេទ"; }
+    #partialPaymentsTable td:nth-of-type(2):before { content: "ចំនួនទឹកប្រាក់"; }
+    #partialPaymentsTable td:nth-of-type(3):before { content: "កំណត់ចំណាំ"; }
+    #partialPaymentsTable td:nth-of-type(4):before { content: "ដោយ"; }
+    #partialPaymentsTable td:nth-of-type(5):before { content: "សកម្មភាព"; }
+
+    #historyTable td:nth-of-type(1):before { content: "Timestamp"; }
+    #historyTable td:nth-of-type(2):before { content: "User"; }
+    #historyTable td:nth-of-type(3):before { content: "Action"; }
+    #historyTable td:nth-of-type(4):before { content: "Details"; }
+
+    #collateralTable td:nth-of-type(1):before { content: "ប្រភេទ"; }
+    #collateralTable td:nth-of-type(2):before { content: "ការពិពណ៌នា"; }
+    #collateralTable td:nth-of-type(3):before { content: "តម្លៃ"; }
+    #collateralTable td:nth-of-type(4):before { content: "សកម្មភាព"; }
+
+    #guarantorTable td:nth-of-type(1):before { content: "ឈ្មោះ"; }
+    #guarantorTable td:nth-of-type(2):before { content: "ទំនាក់ទំនង"; }
+    #guarantorTable td:nth-of-type(3):before { content: "លេខទូរសព្ទ"; }
+    #guarantorTable td:nth-of-type(4):before { content: "អាសយដ្ឋាន"; }
+    #guarantorTable td:nth-of-type(5):before { content: "សកម្មភាព"; }
+    
+    #statementTable td:nth-of-type(1):before { content: "កាលបរិច្ឆេទ"; }
+    #statementTable td:nth-of-type(2):before { content: "ការពិពណ៌នា"; }
+    #statementTable td:nth-of-type(3):before { content: "ដកប្រាក់"; }
+    #statementTable td:nth-of-type(4):before { content: "ដាក់ប្រាក់"; }
+    #statementTable td:nth-of-type(5):before { content: "សមតុល្យ"; }
+    /* END: ADDED RESPONSIVE FIX */
+
+    /* Hide summary rows in mobile view as they break layout */
+    tfoot, .summary-row {
+        display: none;
+    }
+    
+    /* Center action buttons in mobile view */
+    td.actions {
+        padding-left: 6px; /* Reset padding for action column */
+        text-align: left;
+    }
+    td.actions:before {
+        content: "សកម្មភាព";
+    }
+
+    #expensesTab > div, #holidaysSubTab > div, #loanProductsSubTab > div {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Dark Mode Toggle Switch */
+.theme-switch {
+  position: relative;
+  display: inline-block;
+  width: 44px;
+  height: 24px;
+}
+.theme-switch input { 
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+.slider {
+  position: absolute;
+  cursor: pointer;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: #ccc;
+  -webkit-transition: .4s;
+  transition: .4s;
+}
+.slider:before {
+  position: absolute;
+  content: "";
+  height: 16px;
+  width: 16px;
+  left: 4px;
+  bottom: 4px;
+  background-color: white;
+  -webkit-transition: .4s;
+  transition: .4s;
+}
+input:checked + .slider {
+  background-color: var(--primary);
+}
+input:focus + .slider {
+  box-shadow: 0 0 1px var(--primary);
+}
+input:checked + .slider:before {
+  -webkit-transform: translateX(20px);
+  -ms-transform: translateX(20px);
+  transform: translateX(20px);
+}
+.slider.round {
+  border-radius: 34px;
+}
+.slider.round:before {
+  border-radius: 50%;
+}
+
+/* Dark Mode Clarity Fixes */
+body.dark-mode .subtext,
+body.dark-mode small,
+body.dark-mode .secondary-amount {
+  color: var(--text-color-subtle);
+}
+
+body.dark-mode h3,
+body.dark-mode .dashboard-card h3,
+body.dark-mode .dashboard-metric-small h4,
+body.dark-mode .metric-title {
+  color: var(--text-color-muted);
+}
+
+body.dark-mode a {
+  color: #63a4ff;
+}
+body.dark-mode a:hover {
+  color: #8bbafe;
+}
+
+body.dark-mode .status-badge {
+  border: 1px solid transparent;
+}
+body.dark-mode .status-paid, body.dark-mode .active, body.dark-mode .status-badge.status-active {
+  background-color: #2a4b37;
+  color: #a7d7b9;
+  border-color: #3e6d52;
+}
+body.dark-mode .status-partial, body.dark-mode .refinanced, body.dark-mode .status-badge.status-refinanced {
+  background-color: #1c4956;
+  color: #92c9d7;
+  border-color: #2d6b7c;
+}
+body.dark-mode .status-overdue, body.dark-mode .pending, body.dark-mode .status-badge.status-overdue, body.dark-mode .status-badge.status-pending {
+  background-color: #5d4a1a;
+  color: #f7d98d;
+  border-color: #856404;
+}
+body.dark-mode .status-unpaid, body.dark-mode .rejected, body.dark-mode .status-badge.status-unpaid, body.dark-mode .status-badge.status-rejected {
+  background-color: #5a2d32;
+  color: #f1b0b7;
+  border-color: #721c24;
+}
+body.dark-mode .status-completed, body.dark-mode .status-badge.status-completed {
+  background-color: #383d41;
+  color: #c2c3c5;
+  border-color: #5a6268;
+}
+body.dark-mode .status-archived, body.dark-mode .status-badge.status-archived {
+  background-color: #333;
+  color: #999;
+  border-color: #444;
+}
+body.dark-mode .status-written_off {
+    background-color: #222;
+    color: #888;
+    border-color: #444;
+}
+
+body.dark-mode #notificationPanel {
+    background: var(--card);
+    color: var(--text-color);
+    border-color: var(--border);
+}
+body.dark-mode .notification-item.read {
+    color: var(--text-color-subtle);
+}
+
+/* =============================================== */
+/* =========== DARK MODE VISIBILITY FIX (v2) ===== */
+/* =============================================== */
+
+body.dark-mode label {
+  color: #c5c5c5;
+}
+
+body.dark-mode .card h3,
+body.dark-mode .card h4,
+body.dark-mode .metric-title {
+  color: #dcdcdc;
+}
+
+body.dark-mode .subtext,
+body.dark-mode small,
+body.dark-mode .secondary-amount,
+body.dark-mode .dashboard-card .subtext {
+  color: #9e9e9e;
+}
+
+body.dark-mode input::placeholder,
+body.dark-mode textarea::placeholder {
+  color: #888;
+}
+
+body.dark-mode .summary-grid > div,
+body.dark-mode .par-item {
+  color: #dcdcdc;
+}
+
+body.dark-mode .summary-grid > div > i,
+body.dark-mode .par-item .fas {
+  color: var(--info);
+}
+
+body.dark-mode .refinance-section, 
+body.dark-mode .extra-details-section, 
+body.dark-mode .attachments-section,
+body.dark-mode div[style*="background: #f0f8ff"],
+body.dark-mode form[style*="background:#f8f9fa"] {
+    background-color: #2c3e50 !important;
+}
+
+body.dark-mode .summary-row td,
+body.dark-mode tfoot tr.summary-row td {
+    background-color: #2a2a2a;
+    color: #e0e0e0;
+    border-top-color: var(--border);
+    border-bottom-color: var(--border);
+}
+
+body.dark-mode td[style*="color:#888"] {
+    color: #aaa !important;
+}
+
+body.dark-mode div[style*="border-top: 1px solid #ddd"] {
+    border-top-color: var(--border) !important;
+}
+
+body.dark-mode #customersListTable tr:nth-child(even) {
+    background-color: #252525;
+}
+
+body.dark-mode #customersListTable tr:hover {
+    background-color: #2c3e50;
+}
